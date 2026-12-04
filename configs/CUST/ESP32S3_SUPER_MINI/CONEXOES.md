@@ -2,7 +2,9 @@
 
 Ligações usadas pelo [config.h](config.h) desta placa. No Betaflight, `PAn` é o GPIO`n` (por exemplo, `PA10` = GPIO10).
 
-> **Esta placa ainda não está pronta para voo.** O bloqueio de armar `LOAD` continua ativo. Veja [Estado dos testes](#estado-dos-testes). Faça os testes de bancada **sem hélices**.
+> **Esta placa ainda não está pronta para voo.** O bloqueio de armar `LOAD` continua ativo. Veja [Estado dos testes](#estado-dos-testes).
+
+> **Barômetro sem resposta?** Confira o fio **CSB → GPIO3** e se o módulo é mesmo uma GY-91 (tem o BMP280). Com o CSB solto, o chip responde `0x00` e o Betaflight não o detecta. Faça os testes de bancada **sem hélices**.
 
 ## Tabela de conexões
 
@@ -83,13 +85,13 @@ GND ─────────────────────────�
 
 ## Estado dos testes
 
-Última verificação no hardware: 27/11/2026.
+Última verificação no hardware: 04/12/2026.
 
 | Item | Estado |
 |---|---|
 | USB e CLI | Funcionando |
 | Giroscópio/acelerômetro | Detectado como MPU6500, a cerca de 8 kHz |
-| Barômetro BMP280 | **Não detectado**, causa desconhecida |
+| Barômetro BMP280 | Detectado e lendo; altitude oscilando cerca de 25 cm com a placa parada. Resposta a mudanças de altura não testada |
 | Armar | **Bloqueado por `LOAD`**, causa desconhecida; não voar |
 | ELRS, GPS e motores | Configurados, não testados com os módulos ligados |
 | Tensão da bateria | Configurada, não testada com o divisor |
